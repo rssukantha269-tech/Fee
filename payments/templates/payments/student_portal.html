@@ -1,0 +1,40 @@
+{% extends 'payments/base.html' %}
+
+{% block content %}
+<h2>Student Portal - {{ student.name }} ({{ student.regno }})</h2>
+
+<div>
+    <h3>Fee Summary</h3>
+    <p>Total Due: ₹{{ total_due }}</p>
+    <p>Total Paid: ₹{{ total_paid }}</p>
+</div>
+
+<div>
+    <h3>Make Payment</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Mark as Paid</button>
+    </form>
+</div>
+
+<div>
+    <h3>Payment History</h3>
+    <table>
+        <tr>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid On</th>
+            <th>Verified On</th>
+        </tr>
+        {% for fee in fees %}
+        <tr>
+            <td>₹{{ fee.amount_due }}</td>
+            <td>{{ fee.status }}</td>
+            <td>{{ fee.paid_on|default:"-" }}</td>
+            <td>{{ fee.verified_on|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

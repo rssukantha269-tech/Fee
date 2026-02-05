@@ -1,0 +1,30 @@
+{% extends 'payments/base.html' %}
+
+{% block content %}
+<h2>Fee Reports</h2>
+
+<div>
+    <h3>Summary</h3>
+    <p>Total Due: ₹{{ total_due }}</p>
+    <p>Total Paid: ₹{{ total_paid }}</p>
+    <p>Total Verified: ₹{{ total_verified }}</p>
+</div>
+
+<div>
+    <h3>Student-wise Pending Dues</h3>
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Registration No</th>
+            <th>Due Amount</th>
+        </tr>
+        {% for student in student_dues %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.regno }}</td>
+            <td>₹{{ student.total_due }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

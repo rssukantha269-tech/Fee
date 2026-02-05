@@ -1,0 +1,46 @@
+{% extends 'payments/base.html' %}
+
+{% block content %}
+<h2>Accounts Dashboard</h2>
+
+<div>
+    <h3>Quick Stats</h3>
+    <p>Pending Dues: ₹{{ pending_dues }}</p>
+    <p>Unverified Payments: {{ unverified_payments }}</p>
+    <p>Total Students: {{ total_students }}</p>
+</div>
+
+<div>
+    <h3>All Fee Records</h3>
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid On</th>
+            <th>Action</th>
+        </tr>
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee.student.name }} ({{ fee.student.regno }})</td>
+            <td>₹{{ fee.amount_due }}</td>
+            <td>{{ fee.status }}</td>
+            <td>{{ fee.paid_on|default:"-" }}</td>
+            <td>
+                {% if fee.status == 'Paid' %}
+                <form method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="fee_id" value="{{ fee.id }}">
+                    <select name="status">
+                        <option value="Paid">Paid</option>
+                        <option value="Verified">Verify</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
